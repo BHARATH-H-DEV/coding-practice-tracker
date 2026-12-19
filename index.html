@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <title>Coding Practice Progress Tracker</title>
+  <link rel="stylesheet" href="style.css" >
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Coding Practice Progress Tracker</h1>
+      <p>Track your DSA problems across platforms, topics, and difficulty levels.</p>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Total Solved</span>
+        <h2 id="total-solved">0</h2>
+      </div>
+      <div class="stat-card easy-card">
+        <span>Easy</span>
+        <h2 id="easy-count">0</h2>
+      </div>
+      <div class="stat-card medium-card">
+        <span>Medium</span>
+        <h2 id="medium-count">0</h2>
+      </div>
+      <div class="stat-card hard-card">
+        <span>Hard</span>
+        <h2 id="hard-count">0</h2>
+      </div>
+    </section>
+
+    <section class="progress-section">
+      <div class="progress-header">
+        <span>Goal Progress (Target: 20 Solved)</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Add New Problem</h3>
+      <form id="problem-form" class="form-grid">
+        <input type="text" id="title" placeholder="Problem Name (e.g., Two Sum)" required >
+
+        <select id="platform">
+          <option value="LeetCode">LeetCode</option>
+          <option value="HackerRank">HackerRank</option>
+          <option value="GeeksforGeeks">GeeksforGeeks</option>
+          <option value="CodeChef">CodeChef</option>
+        </select>
+
+        <select id="topic">
+          <option value="Arrays">Arrays</option>
+          <option value="Strings">Strings</option>
+          <option value="Recursion">Recursion</option>
+          <option value="Linked Lists">Linked Lists</option>
+          <option value="Sorting">Sorting</option>
+          <option value="Trees">Trees</option>
+          <option value="Dynamic Programming">Dynamic Programming</option>
+        </select>
+
+        <select id="difficulty">
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+
+        <select id="status">
+          <option value="Solved">Solved</option>
+          <option value="Attempted">Attempted</option>
+          <option value="To Revise">To Revise</option>
+        </select>
+
+        <input type="url" id="link" placeholder="Problem URL (optional)" >
+
+        <button type="submit" class="btn-primary">Add Problem</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="filters">
+        <input type="text" id="search-input" placeholder="Search problem name..." >
+
+        <select id="filter-topic">
+          <option value="All">All Topics</option>
+          <option value="Arrays">Arrays</option>
+          <option value="Strings">Strings</option>
+          <option value="Recursion">Recursion</option>
+          <option value="Linked Lists">Linked Lists</option>
+          <option value="Sorting">Sorting</option>
+          <option value="Trees">Trees</option>
+          <option value="Dynamic Programming">Dynamic Programming</option>
+        </select>
+
+        <select id="filter-difficulty">
+          <option value="All">All Difficulties</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+
+        <select id="filter-status">
+          <option value="All">All Statuses</option>
+          <option value="Solved">Solved</option>
+          <option value="Attempted">Attempted</option>
+          <option value="To Revise">To Revise</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>Platform</th>
+              <th>Topic</th>
+              <th>Difficulty</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="problem-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
