@@ -1,4 +1,5 @@
 const STORAGE_KEY = "coding_practice_problems";
+const THEME_KEY = "coding_practice_theme";
 const TARGET_GOAL = 20;
 
 const defaultProblems = [
@@ -23,6 +24,32 @@ function loadProblems() {
 function saveProblems() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(problems));
 }
+
+function loadTheme() {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  const toggleBtn = document.getElementById("theme-toggle");
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    toggleBtn.textContent = "Light Mode";
+  } else {
+    document.body.classList.remove("dark-mode");
+    toggleBtn.textContent = "Dark Mode";
+  }
+}
+
+document.getElementById("theme-toggle").addEventListener("click", function () {
+  const isDark = document.body.classList.toggle("dark-mode");
+  const toggleBtn = document.getElementById("theme-toggle");
+
+  if (isDark) {
+    localStorage.setItem(THEME_KEY, "dark");
+    toggleBtn.textContent = "Light Mode";
+  } else {
+    localStorage.setItem(THEME_KEY, "light");
+    toggleBtn.textContent = "Dark Mode";
+  }
+});
 
 function updateStats() {
   let totalSolved = 0;
@@ -50,6 +77,50 @@ function updateStats() {
 
   document.getElementById("progress-percent").textContent = percent + "%";
   document.getElementById("progress-bar-fill").style.width = percent + "%";
+}
+
+function renderTopicBreakdown() {
+  const container = document.getElementById("topic-breakdown");
+  container.innerHTML = "";
+
+  const topicStats = {};
+
+  for (let i = 0; i < problems.length; i++) {
+    const p = problems[i];
+    if (!topicStats[p.topic]) {
+      topicStats[p.topic] = { total: 0, solved: 0 };
+    }
+    topicStats[p.topic].total++;
+    if (p.status === "Solved") {
+      topicStats[p.topic].solved++;
+    }
+  }
+
+  const topics = Object.keys(topicStats);
+
+  if (topics.length === 0) {
+    container.innerHTML = "<p>No problems added yet.</p>";
+    return;
+  }
+
+  for (let i = 0; i < topics.length; i++) {
+    const topicName = topics[i];
+    const data = topicStats[topicName];
+    const percent = Math.round((data.solved / data.total) * 100);
+
+    const item = document.createElement("div");
+    item.className = "topic-item";
+    item.innerHTML = `
+      <div class="topic-label">
+        <span>${topicName}</span>
+        <span>${data.solved} / ${data.total} (${percent}%)</span>
+      </div>
+      <div class="topic-bar-bg">
+        <div class="topic-bar-fill" style="width: ${percent}%"></div>
+      </div>
+    `;
+    container.appendChild(item);
+  }
 }
 
 function getDifficultyClass(difficulty) {
@@ -108,6 +179,7 @@ function renderProblems() {
   }
 
   updateStats();
+  renderTopicBreakdown();
 }
 
 function toggleStatus(id) {
@@ -163,4 +235,5 @@ document.getElementById("filter-topic").addEventListener("change", renderProblem
 document.getElementById("filter-difficulty").addEventListener("change", renderProblems);
 document.getElementById("filter-status").addEventListener("change", renderProblems);
 
+loadTheme();
 renderProblems();

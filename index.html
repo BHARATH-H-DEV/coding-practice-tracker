@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" >
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Coding Practice Progress Tracker</title>
-  <link rel="stylesheet" href="style.css" >
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>Coding Practice Progress Tracker</h1>
-      <p>Track your DSA problems across platforms, topics, and difficulty levels.</p>
+    <header class="top-header">
+      <div>
+        <h1>Coding Practice Progress Tracker</h1>
+        <p>Track your DSA problems across platforms, topics, and difficulty levels.</p>
+      </div>
+      <button id="theme-toggle" class="btn-theme" type="button">Dark Mode</button>
     </header>
 
     <section class="stats-grid">
@@ -43,9 +46,14 @@
     </section>
 
     <section class="card">
+      <h3>Topic Breakdown (Solved / Total)</h3>
+      <div id="topic-breakdown" class="topic-grid"></div>
+    </section>
+
+    <section class="card">
       <h3>Add New Problem</h3>
       <form id="problem-form" class="form-grid">
-        <input type="text" id="title" placeholder="Problem Name (e.g., Two Sum)" required >
+        <input type="text" id="title" placeholder="Problem Name (e.g., Two Sum)" required>
 
         <select id="platform">
           <option value="LeetCode">LeetCode</option>
@@ -76,7 +84,7 @@
           <option value="To Revise">To Revise</option>
         </select>
 
-        <input type="url" id="link" placeholder="Problem URL (optional)" >
+        <input type="url" id="link" placeholder="Problem URL (optional)">
 
         <button type="submit" class="btn-primary">Add Problem</button>
       </form>
@@ -84,7 +92,7 @@
 
     <section class="card">
       <div class="filters">
-        <input type="text" id="search-input" placeholder="Search problem name..." >
+        <input type="text" id="search-input" placeholder="Search problem name...">
 
         <select id="filter-topic">
           <option value="All">All Topics</option>
