@@ -1,239 +1,331 @@
-const STORAGE_KEY = "coding_practice_problems";
+const PROBLEMS_KEY = "coding_practice_problems_v2";
+const PROFILES_KEY = "coding_practice_profiles";
 const THEME_KEY = "coding_practice_theme";
-const TARGET_GOAL = 20;
 
-const defaultProblems = [
+const starterProblems = [
   { id: 1, title: "Two Sum", platform: "LeetCode", topic: "Arrays", difficulty: "Easy", status: "Solved", link: "https://leetcode.com/problems/two-sum/" },
-  { id: 2, title: "Reverse Linked List", platform: "LeetCode", topic: "Linked Lists", difficulty: "Easy", status: "Solved", link: "https://leetcode.com/problems/reverse-linked-list/" },
-  { id: 3, title: "Merge Sort", platform: "GeeksforGeeks", topic: "Sorting", difficulty: "Medium", status: "To Revise", link: "" },
-  { id: 4, title: "Longest Substring Without Repeating Characters", platform: "LeetCode", topic: "Strings", difficulty: "Medium", status: "Attempted", link: "" },
-  { id: 5, title: "N-Queens", platform: "LeetCode", topic: "Recursion", difficulty: "Hard", status: "To Revise", link: "" }
+  { id: 2, title: "Best Time to Buy and Sell Stock", platform: "LeetCode", topic: "Arrays", difficulty: "Easy", status: "Solved", link: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" },
+  { id: 3, title: "Maximum Subarray (Kadane's)", platform: "LeetCode", topic: "Arrays", difficulty: "Medium", status: "To Revise", link: "https://leetcode.com/problems/maximum-subarray/" },
+  { id: 4, title: "Valid Palindrome", platform: "LeetCode", topic: "Strings", difficulty: "Easy", status: "Solved", link: "https://leetcode.com/problems/valid-palindrome/" },
+  { id: 5, title: "Longest Substring Without Repeating Characters", platform: "LeetCode", topic: "Strings", difficulty: "Medium", status: "Pending", link: "https://leetcode.com/problems/longest-substring-without-repeating-characters/" },
+  { id: 6, title: "Reverse Linked List", platform: "LeetCode", topic: "Linked Lists", difficulty: "Easy", status: "Solved", link: "https://leetcode.com/problems/reverse-linked-list/" },
+  { id: 7, title: "Detect Cycle in Linked List", platform: "GeeksforGeeks", topic: "Linked Lists", difficulty: "Medium", status: "To Revise", link: "https://www.geeksforgeeks.org/problems/detect-loop-in-linked-list/1" },
+  { id: 8, title: "Merge Two Sorted Lists", platform: "LeetCode", topic: "Linked Lists", difficulty: "Easy", status: "Pending", link: "https://leetcode.com/problems/merge-two-sorted-lists/" },
+  { id: 9, title: "Merge Sort", platform: "GeeksforGeeks", topic: "Sorting", difficulty: "Medium", status: "Solved", link: "https://www.geeksforgeeks.org/problems/merge-sort/1" },
+  { id: 10, title: "Quick Sort", platform: "GeeksforGeeks", topic: "Sorting", difficulty: "Medium", status: "Pending", link: "https://www.geeksforgeeks.org/problems/quick-sort/1" },
+  { id: 11, title: "Subsets (Power Set)", platform: "LeetCode", topic: "Recursion", difficulty: "Medium", status: "Pending", link: "https://leetcode.com/problems/subsets/" },
+  { id: 12, title: "N-Queens", platform: "LeetCode", topic: "Recursion", difficulty: "Hard", status: "To Revise", link: "https://leetcode.com/problems/n-queens/" },
+  { id: 13, title: "Invert Binary Tree", platform: "LeetCode", topic: "Trees", difficulty: "Easy", status: "Pending", link: "https://leetcode.com/problems/invert-binary-tree/" },
+  { id: 14, title: "Climbing Stairs", platform: "LeetCode", topic: "Dynamic Programming", difficulty: "Easy", status: "Pending", link: "https://leetcode.com/problems/climbing-stairs/" },
+  { id: 15, title: "0/1 Knapsack Problem", platform: "GeeksforGeeks", topic: "Dynamic Programming", difficulty: "Hard", status: "Pending", link: "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1" }
 ];
 
-let problems = loadProblems();
+const starterProfiles = {
+  leetcode: "https://leetcode.com/",
+  gfg: "https://www.geeksforgeeks.org/",
+  codechef: "https://www.codechef.com/",
+  hackerrank: "https://www.hackerrank.com/"
+};
 
-function loadProblems() {
-  const saved = localStorage.getItem(STORAGE_KEY);
+let problems = getProblems();
+let profiles = getProfiles();
+
+function getProblems() {
+  const saved = localStorage.getItem(PROBLEMS_KEY);
   if (saved) {
     return JSON.parse(saved);
   }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultProblems));
-  return defaultProblems;
+  localStorage.setItem(PROBLEMS_KEY, JSON.stringify(starterProblems));
+  return starterProblems;
 }
 
 function saveProblems() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(problems));
+  localStorage.setItem(PROBLEMS_KEY, JSON.stringify(problems));
+}
+
+function getProfiles() {
+  const saved = localStorage.getItem(PROFILES_KEY);
+  if (saved) {
+    return JSON.parse(saved);
+  }
+  localStorage.setItem(PROFILES_KEY, JSON.stringify(starterProfiles));
+  return starterProfiles;
+}
+
+function saveProfiles() {
+  localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+}
+
+function showProfiles() {
+  const box = document.getElementById("profiles-list");
+  box.innerHTML = "";
+
+  const list = [
+    { name: "LeetCode", url: profiles.leetcode },
+    { name: "GeeksforGeeks", url: profiles.gfg },
+    { name: "CodeChef", url: profiles.codechef },
+    { name: "HackerRank", url: profiles.hackerrank }
+  ];
+
+  let added = 0;
+  for (let i = 0; i < list.length; i++) {
+    const item = list[i];
+    if (item.url && item.url.trim() !== "") {
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.target = "_blank";
+      a.className = "profile-link";
+      a.textContent = item.name + " ->";
+      box.appendChild(a);
+      added++;
+    }
+  }
+
+  if (added === 0) {
+    box.innerHTML = "<p>No profile links added yet.</p>";
+  }
+
+  document.getElementById("leetcode-url").value = profiles.leetcode || "";
+  document.getElementById("gfg-url").value = profiles.gfg || "";
+  document.getElementById("codechef-url").value = profiles.codechef || "";
+  document.getElementById("hackerrank-url").value = profiles.hackerrank || "";
 }
 
 function loadTheme() {
   const savedTheme = localStorage.getItem(THEME_KEY);
-  const toggleBtn = document.getElementById("theme-toggle");
+  const btn = document.getElementById("theme-btn");
 
   if (savedTheme === "dark") {
     document.body.classList.add("dark-mode");
-    toggleBtn.textContent = "Light Mode";
+    btn.textContent = "Light Mode";
   } else {
     document.body.classList.remove("dark-mode");
-    toggleBtn.textContent = "Dark Mode";
+    btn.textContent = "Dark Mode";
   }
 }
 
-document.getElementById("theme-toggle").addEventListener("click", function () {
-  const isDark = document.body.classList.toggle("dark-mode");
-  const toggleBtn = document.getElementById("theme-toggle");
-
-  if (isDark) {
-    localStorage.setItem(THEME_KEY, "dark");
-    toggleBtn.textContent = "Light Mode";
-  } else {
-    localStorage.setItem(THEME_KEY, "light");
-    toggleBtn.textContent = "Dark Mode";
-  }
-});
-
 function updateStats() {
   let totalSolved = 0;
-  let easyCount = 0;
-  let mediumCount = 0;
-  let hardCount = 0;
+  let easySolved = 0;
+  let mediumSolved = 0;
+  let hardSolved = 0;
 
   for (let i = 0; i < problems.length; i++) {
     const p = problems[i];
     if (p.status === "Solved") {
       totalSolved++;
-      if (p.difficulty === "Easy") easyCount++;
-      if (p.difficulty === "Medium") mediumCount++;
-      if (p.difficulty === "Hard") hardCount++;
+      if (p.difficulty === "Easy") {
+        easySolved++;
+      } else if (p.difficulty === "Medium") {
+        mediumSolved++;
+      } else if (p.difficulty === "Hard") {
+        hardSolved++;
+      }
     }
   }
 
   document.getElementById("total-solved").textContent = totalSolved;
-  document.getElementById("easy-count").textContent = easyCount;
-  document.getElementById("medium-count").textContent = mediumCount;
-  document.getElementById("hard-count").textContent = hardCount;
+  document.getElementById("easy-solved").textContent = easySolved;
+  document.getElementById("medium-solved").textContent = mediumSolved;
+  document.getElementById("hard-solved").textContent = hardSolved;
 
-  let percent = Math.round((totalSolved / TARGET_GOAL) * 100);
-  if (percent > 100) percent = 100;
+  let total = problems.length;
+  let percent = 0;
+  if (total > 0) {
+    percent = Math.round((totalSolved / total) * 100);
+  }
 
+  document.getElementById("progress-text").textContent = "Sheet Progress (" + totalSolved + " / " + total + " Solved)";
   document.getElementById("progress-percent").textContent = percent + "%";
-  document.getElementById("progress-bar-fill").style.width = percent + "%";
+  document.getElementById("progress-fill").style.width = percent + "%";
 }
 
-function renderTopicBreakdown() {
-  const container = document.getElementById("topic-breakdown");
-  container.innerHTML = "";
+function showTopicBreakdown() {
+  const box = document.getElementById("topic-list");
+  box.innerHTML = "";
 
-  const topicStats = {};
+  const counts = {};
 
   for (let i = 0; i < problems.length; i++) {
     const p = problems[i];
-    if (!topicStats[p.topic]) {
-      topicStats[p.topic] = { total: 0, solved: 0 };
+    if (!counts[p.topic]) {
+      counts[p.topic] = { total: 0, solved: 0 };
     }
-    topicStats[p.topic].total++;
+    counts[p.topic].total++;
     if (p.status === "Solved") {
-      topicStats[p.topic].solved++;
+      counts[p.topic].solved++;
     }
   }
 
-  const topics = Object.keys(topicStats);
+  const topicNames = Object.keys(counts);
 
-  if (topics.length === 0) {
-    container.innerHTML = "<p>No problems added yet.</p>";
-    return;
-  }
+  for (let i = 0; i < topicNames.length; i++) {
+    const name = topicNames[i];
+    const total = counts[name].total;
+    const solved = counts[name].solved;
+    const percent = Math.round((solved / total) * 100);
 
-  for (let i = 0; i < topics.length; i++) {
-    const topicName = topics[i];
-    const data = topicStats[topicName];
-    const percent = Math.round((data.solved / data.total) * 100);
+    const div = document.createElement("div");
+    div.className = "topic-item";
+    div.innerHTML =
+      '<div class="topic-top">' +
+        '<span>' + name + '</span>' +
+        '<span>' + solved + ' / ' + total + ' (' + percent + '%)</span>' +
+      '</div>' +
+      '<div class="topic-bar-bg">' +
+        '<div class="topic-bar-fill" style="width: ' + percent + '%"></div>' +
+      '</div>';
 
-    const item = document.createElement("div");
-    item.className = "topic-item";
-    item.innerHTML = `
-      <div class="topic-label">
-        <span>${topicName}</span>
-        <span>${data.solved} / ${data.total} (${percent}%)</span>
-      </div>
-      <div class="topic-bar-bg">
-        <div class="topic-bar-fill" style="width: ${percent}%"></div>
-      </div>
-    `;
-    container.appendChild(item);
+    box.appendChild(div);
   }
 }
 
-function getDifficultyClass(difficulty) {
-  if (difficulty === "Easy") return "badge-easy";
-  if (difficulty === "Medium") return "badge-medium";
-  return "badge-hard";
+function getDiffTag(difficulty) {
+  if (difficulty === "Easy") {
+    return "tag-easy";
+  } else if (difficulty === "Medium") {
+    return "tag-medium";
+  } else {
+    return "tag-hard";
+  }
 }
 
-function getStatusClass(status) {
-  if (status === "Solved") return "badge-solved";
-  if (status === "Attempted") return "badge-attempted";
-  return "badge-revise";
+function getStatusTag(status) {
+  if (status === "Solved") {
+    return "tag-solved";
+  } else if (status === "To Revise") {
+    return "tag-revise";
+  } else {
+    return "tag-pending";
+  }
 }
 
-function renderProblems() {
-  const listEl = document.getElementById("problem-list");
-  const searchText = document.getElementById("search-input").value.toLowerCase();
+function showProblems() {
+  const tbody = document.getElementById("table-body");
+  const search = document.getElementById("search-box").value.toLowerCase();
   const topicFilter = document.getElementById("filter-topic").value;
   const diffFilter = document.getElementById("filter-difficulty").value;
   const statusFilter = document.getElementById("filter-status").value;
 
-  listEl.innerHTML = "";
+  tbody.innerHTML = "";
 
   for (let i = 0; i < problems.length; i++) {
     const p = problems[i];
 
-    const matchesSearch = p.title.toLowerCase().includes(searchText);
-    const matchesTopic = topicFilter === "All" || p.topic === topicFilter;
-    const matchesDiff = diffFilter === "All" || p.difficulty === diffFilter;
-    const matchesStatus = statusFilter === "All" || p.status === statusFilter;
+    const matchSearch = p.title.toLowerCase().includes(search);
+    const matchTopic = topicFilter === "All" || p.topic === topicFilter;
+    const matchDiff = diffFilter === "All" || p.difficulty === diffFilter;
+    const matchStatus = statusFilter === "All" || p.status === statusFilter;
 
-    if (!matchesSearch || !matchesTopic || !matchesDiff || !matchesStatus) {
+    if (!matchSearch || !matchTopic || !matchDiff || !matchStatus) {
       continue;
     }
 
-    const row = document.createElement("tr");
-
-    let titleHTML = p.title;
+    let titlePart = p.title;
     if (p.link && p.link.trim() !== "") {
-      titleHTML = `<a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.title}</a>`;
+      titlePart = '<a href="' + p.link + '" target="_blank">' + p.title + '</a>';
     }
 
-    row.innerHTML = `
-      <td>${titleHTML}</td>
-      <td>${p.platform}</td>
-      <td>${p.topic}</td>
-      <td><span class="badge ${getDifficultyClass(p.difficulty)}">${p.difficulty}</span></td>
-      <td><span class="badge ${getStatusClass(p.status)}">${p.status}</span></td>
-      <td>
-        <button class="action-btn btn-toggle" onclick="toggleStatus(${p.id})">Next Status</button>
-        <button class="action-btn btn-delete" onclick="deleteProblem(${p.id})">Delete</button>
-      </td>
-    `;
+    const row = document.createElement("tr");
+    row.innerHTML =
+      '<td>' + titlePart + '</td>' +
+      '<td>' + p.platform + '</td>' +
+      '<td>' + p.topic + '</td>' +
+      '<td><span class="tag ' + getDiffTag(p.difficulty) + '">' + p.difficulty + '</span></td>' +
+      '<td><span class="tag ' + getStatusTag(p.status) + '">' + p.status + '</span></td>' +
+      '<td>' +
+        '<button class="small-btn solved-btn" onclick="changeStatus(' + p.id + ', \'Solved\')">Solved</button>' +
+        '<button class="small-btn revise-btn" onclick="changeStatus(' + p.id + ', \'To Revise\')">Revise</button>' +
+        '<button class="small-btn delete-btn" onclick="removeProblem(' + p.id + ')">Delete</button>' +
+      '</td>';
 
-    listEl.appendChild(row);
+    tbody.appendChild(row);
   }
 
   updateStats();
-  renderTopicBreakdown();
+  showTopicBreakdown();
 }
 
-function toggleStatus(id) {
+function changeStatus(id, newStatus) {
   for (let i = 0; i < problems.length; i++) {
     if (problems[i].id === id) {
-      if (problems[i].status === "Solved") {
-        problems[i].status = "To Revise";
-      } else if (problems[i].status === "To Revise") {
-        problems[i].status = "Attempted";
-      } else {
-        problems[i].status = "Solved";
-      }
+      problems[i].status = newStatus;
       break;
     }
   }
   saveProblems();
-  renderProblems();
+  showProblems();
 }
 
-function deleteProblem(id) {
-  const updated = [];
+function removeProblem(id) {
+  const temp = [];
   for (let i = 0; i < problems.length; i++) {
     if (problems[i].id !== id) {
-      updated.push(problems[i]);
+      temp.push(problems[i]);
     }
   }
-  problems = updated;
+  problems = temp;
   saveProblems();
-  renderProblems();
+  showProblems();
 }
 
-document.getElementById("problem-form").addEventListener("submit", function (e) {
+document.getElementById("theme-btn").addEventListener("click", function () {
+  const isDark = document.body.classList.toggle("dark-mode");
+  const btn = document.getElementById("theme-btn");
+
+  if (isDark) {
+    localStorage.setItem(THEME_KEY, "dark");
+    btn.textContent = "Light Mode";
+  } else {
+    localStorage.setItem(THEME_KEY, "light");
+    btn.textContent = "Dark Mode";
+  }
+});
+
+document.getElementById("edit-profiles-btn").addEventListener("click", function () {
+  document.getElementById("profiles-form").classList.toggle("hide");
+});
+
+document.getElementById("profiles-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  profiles.leetcode = document.getElementById("leetcode-url").value.trim();
+  profiles.gfg = document.getElementById("gfg-url").value.trim();
+  profiles.codechef = document.getElementById("codechef-url").value.trim();
+  profiles.hackerrank = document.getElementById("hackerrank-url").value.trim();
+  saveProfiles();
+  showProfiles();
+  document.getElementById("profiles-form").classList.add("hide");
+});
+
+document.getElementById("show-add-btn").addEventListener("click", function () {
+  document.getElementById("add-form").classList.toggle("hide");
+});
+
+document.getElementById("add-form").addEventListener("submit", function (e) {
   e.preventDefault();
 
   const newProblem = {
     id: Date.now(),
-    title: document.getElementById("title").value.trim(),
-    platform: document.getElementById("platform").value,
-    topic: document.getElementById("topic").value,
-    difficulty: document.getElementById("difficulty").value,
-    status: document.getElementById("status").value,
-    link: document.getElementById("link").value.trim()
+    title: document.getElementById("problem-name").value.trim(),
+    platform: document.getElementById("problem-platform").value,
+    topic: document.getElementById("problem-topic").value,
+    difficulty: document.getElementById("problem-difficulty").value,
+    status: document.getElementById("problem-status").value,
+    link: document.getElementById("problem-link").value.trim()
   };
 
   problems.unshift(newProblem);
   saveProblems();
-  renderProblems();
+  showProblems();
   e.target.reset();
+  document.getElementById("add-form").classList.add("hide");
 });
 
-document.getElementById("search-input").addEventListener("input", renderProblems);
-document.getElementById("filter-topic").addEventListener("change", renderProblems);
-document.getElementById("filter-difficulty").addEventListener("change", renderProblems);
-document.getElementById("filter-status").addEventListener("change", renderProblems);
+document.getElementById("search-box").addEventListener("input", showProblems);
+document.getElementById("filter-topic").addEventListener("change", showProblems);
+document.getElementById("filter-difficulty").addEventListener("change", showProblems);
+document.getElementById("filter-status").addEventListener("change", showProblems);
 
 loadTheme();
-renderProblems();
+showProfiles();
+showProblems();

@@ -8,98 +8,117 @@
 </head>
 <body>
   <div class="container">
-    <header class="top-header">
+    <div class="top-bar">
       <div>
         <h1>Coding Practice Progress Tracker</h1>
-        <p>Track your DSA problems across platforms, topics, and difficulty levels.</p>
+        <p>Your connected coding profiles and 1-click DSA practice sheet.</p>
       </div>
-      <button id="theme-toggle" class="btn-theme" type="button">Dark Mode</button>
-    </header>
+      <button id="theme-btn" class="simple-btn" type="button">Dark Mode</button>
+    </div>
 
-    <section class="stats-grid">
-      <div class="stat-card">
+    <div class="box">
+      <div class="row-between">
+        <h3>My Coding Profiles</h3>
+        <button id="edit-profiles-btn" class="simple-btn" type="button">Edit Profile Links</button>
+      </div>
+
+      <div id="profiles-list" class="profiles-list"></div>
+
+      <form id="profiles-form" class="form-box hide">
+        <input type="url" id="leetcode-url" placeholder="LeetCode Profile URL">
+        <input type="url" id="gfg-url" placeholder="GeeksforGeeks Profile URL">
+        <input type="url" id="codechef-url" placeholder="CodeChef Profile URL">
+        <input type="url" id="hackerrank-url" placeholder="HackerRank Profile URL">
+        <button type="submit" class="blue-btn">Save Profiles</button>
+      </form>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
         <span>Total Solved</span>
         <h2 id="total-solved">0</h2>
       </div>
-      <div class="stat-card easy-card">
-        <span>Easy</span>
-        <h2 id="easy-count">0</h2>
+      <div class="stat-box easy-border">
+        <span>Easy Solved</span>
+        <h2 id="easy-solved">0</h2>
       </div>
-      <div class="stat-card medium-card">
-        <span>Medium</span>
-        <h2 id="medium-count">0</h2>
+      <div class="stat-box medium-border">
+        <span>Medium Solved</span>
+        <h2 id="medium-solved">0</h2>
       </div>
-      <div class="stat-card hard-card">
-        <span>Hard</span>
-        <h2 id="hard-count">0</h2>
+      <div class="stat-box hard-border">
+        <span>Hard Solved</span>
+        <h2 id="hard-solved">0</h2>
       </div>
-    </section>
+    </div>
 
-    <section class="progress-section">
-      <div class="progress-header">
-        <span>Goal Progress (Target: 20 Solved)</span>
+    <div class="box">
+      <div class="row-between">
+        <span id="progress-text">Sheet Progress (0 / 15 Solved)</span>
         <span id="progress-percent">0%</span>
       </div>
-      <div class="progress-bar-bg">
-        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      <div class="bar-bg">
+        <div id="progress-fill" class="bar-fill"></div>
       </div>
-    </section>
+    </div>
 
-    <section class="card">
-      <h3>Topic Breakdown (Solved / Total)</h3>
-      <div id="topic-breakdown" class="topic-grid"></div>
-    </section>
+    <div class="box">
+      <h3>Topic Breakdown</h3>
+      <div id="topic-list" class="topic-grid"></div>
+    </div>
 
-    <section class="card">
-      <h3>Add New Problem</h3>
-      <form id="problem-form" class="form-grid">
-        <input type="text" id="title" placeholder="Problem Name (e.g., Two Sum)" required>
+    <div class="box">
+      <div class="row-between">
+        <h3>DSA Practice Sheet</h3>
+        <button id="show-add-btn" class="blue-btn" type="button">+ Add Custom Problem</button>
+      </div>
 
-        <select id="platform">
+      <form id="add-form" class="form-box hide">
+        <input type="text" id="problem-name" placeholder="Problem Name" required>
+
+        <select id="problem-platform">
           <option value="LeetCode">LeetCode</option>
-          <option value="HackerRank">HackerRank</option>
           <option value="GeeksforGeeks">GeeksforGeeks</option>
           <option value="CodeChef">CodeChef</option>
+          <option value="HackerRank">HackerRank</option>
         </select>
 
-        <select id="topic">
+        <select id="problem-topic">
           <option value="Arrays">Arrays</option>
           <option value="Strings">Strings</option>
-          <option value="Recursion">Recursion</option>
           <option value="Linked Lists">Linked Lists</option>
+          <option value="Recursion">Recursion</option>
           <option value="Sorting">Sorting</option>
           <option value="Trees">Trees</option>
           <option value="Dynamic Programming">Dynamic Programming</option>
         </select>
 
-        <select id="difficulty">
+        <select id="problem-difficulty">
           <option value="Easy">Easy</option>
           <option value="Medium">Medium</option>
           <option value="Hard">Hard</option>
         </select>
 
-        <select id="status">
+        <select id="problem-status">
+          <option value="Pending">Pending</option>
           <option value="Solved">Solved</option>
-          <option value="Attempted">Attempted</option>
           <option value="To Revise">To Revise</option>
         </select>
 
-        <input type="url" id="link" placeholder="Problem URL (optional)">
+        <input type="url" id="problem-link" placeholder="Problem URL (optional)">
 
-        <button type="submit" class="btn-primary">Add Problem</button>
+        <button type="submit" class="blue-btn">Save Problem</button>
       </form>
-    </section>
 
-    <section class="card">
-      <div class="filters">
-        <input type="text" id="search-input" placeholder="Search problem name...">
+      <div class="filter-row">
+        <input type="text" id="search-box" placeholder="Search problem name...">
 
         <select id="filter-topic">
           <option value="All">All Topics</option>
           <option value="Arrays">Arrays</option>
           <option value="Strings">Strings</option>
-          <option value="Recursion">Recursion</option>
           <option value="Linked Lists">Linked Lists</option>
+          <option value="Recursion">Recursion</option>
           <option value="Sorting">Sorting</option>
           <option value="Trees">Trees</option>
           <option value="Dynamic Programming">Dynamic Programming</option>
@@ -114,13 +133,13 @@
 
         <select id="filter-status">
           <option value="All">All Statuses</option>
+          <option value="Pending">Pending</option>
           <option value="Solved">Solved</option>
-          <option value="Attempted">Attempted</option>
           <option value="To Revise">To Revise</option>
         </select>
       </div>
 
-      <div class="table-wrapper">
+      <div class="table-box">
         <table>
           <thead>
             <tr>
@@ -132,10 +151,10 @@
               <th>Actions</th>
             </tr>
           </thead>
-          <tbody id="problem-list"></tbody>
+          <tbody id="table-body"></tbody>
         </table>
       </div>
-    </section>
+    </div>
   </div>
 
   <script src="script.js"></script>
