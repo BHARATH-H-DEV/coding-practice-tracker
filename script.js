@@ -29,6 +29,8 @@ const starterProfiles = {
 
 let problems = getProblems();
 let profiles = getProfiles();
+let currentTab = "All";
+let highlightedId = null;
 
 function getProblems() {
   const saved = localStorage.getItem(PROBLEMS_KEY);
@@ -56,6 +58,15 @@ function saveProfiles() {
   localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
 }
 
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.remove("hide");
+  setTimeout(function () {
+    toast.classList.add("hide");
+  }, 2500);
+}
+
 function showProfiles() {
   const box = document.getElementById("profiles-list");
   box.innerHTML = "";
@@ -75,7 +86,7 @@ function showProfiles() {
       a.href = item.url;
       a.target = "_blank";
       a.className = "profile-link";
-      a.textContent = item.name + " ->";
+      a.textContent = item.name + " ↗";
       box.appendChild(a);
       added++;
     }
@@ -109,6 +120,8 @@ function updateStats() {
   let easySolved = 0;
   let mediumSolved = 0;
   let hardSolved = 0;
+  let reviseCount = 0;
+  let pendingCount = 0;
 
   for (let i = 0; i < problems.length; i++) {
     const p = problems[i];
@@ -121,6 +134,10 @@ function updateStats() {
       } else if (p.difficulty === "Hard") {
         hardSolved++;
       }
+    } else if (p.status === "To Revise") {
+      reviseCount++;
+    } else {
+      pendingCount++;
     }
   }
 
@@ -128,6 +145,11 @@ function updateStats() {
   document.getElementById("easy-solved").textContent = easySolved;
   document.getElementById("medium-solved").textContent = mediumSolved;
   document.getElementById("hard-solved").textContent = hardSolved;
+
+  document.getElementById("tab-all").textContent = problems.length;
+  document.getElementById("tab-solved").textContent = totalSolved;
+  document.getElementById("tab-revise").textContent = reviseCount;
+  document.getElementById("tab-pending").textContent = pendingCount;
 
   let total = problems.length;
   let percent = 0;
@@ -205,9 +227,9 @@ function showProblems() {
   const search = document.getElementById("search-box").value.toLowerCase();
   const topicFilter = document.getElementById("filter-topic").value;
   const diffFilter = document.getElementById("filter-difficulty").value;
-  const statusFilter = document.getElementById("filter-status").value;
 
   tbody.innerHTML = "";
+  let shownCount = 0;
 
   for (let i = 0; i < problems.length; i++) {
     const p = problems[i];
@@ -215,7 +237,7 @@ function showProblems() {
     const matchSearch = p.title.toLowerCase().includes(search);
     const matchTopic = topicFilter === "All" || p.topic === topicFilter;
     const matchDiff = diffFilter === "All" || p.difficulty === diffFilter;
-    const matchStatus = statusFilter === "All" || p.status === statusFilter;
+    const matchStatus = currentTab === "All" || p.status === currentTab;
 
     if (!matchSearch || !matchTopic || !matchDiff || !matchStatus) {
       continue;
@@ -227,6 +249,10 @@ function showProblems() {
     }
 
     const row = document.createElement("tr");
+    if (p.id === highlightedId) {
+      row.className = "highlight-row";
+    }
+
     row.innerHTML =
       '<td>' + titlePart + '</td>' +
       '<td>' + p.platform + '</td>' +
@@ -240,6 +266,11 @@ function showProblems() {
       '</td>';
 
     tbody.appendChild(row);
+    shownCount++;
+  }
+
+  if (shownCount === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-cell">No sums match your current search or filter.</td></tr>';
   }
 
   updateStats();
@@ -253,8 +284,10 @@ function changeStatus(id, newStatus) {
       break;
     }
   }
+  highlightedId = null;
   saveProblems();
   showProblems();
+  showToast("Marked as " + newStatus);
 }
 
 function removeProblem(id) {
@@ -267,7 +300,68 @@ function removeProblem(id) {
   problems = temp;
   saveProblems();
   showProblems();
+  showToast("Problem deleted");
 }
+
+function pickRandomProblem() {
+  const unsolved = [];
+  for (let i = 0; i < problems.length; i++) {
+    if (problems[i].status !== "Solved") {
+      unsolved.push(problems[i]);
+    }
+  }
+
+  if (unsolved.length === 0) {
+    showToast("All problems are solved! Great job!");
+    return;
+  }
+
+  const randomIndex = Math.floor(Math.random() * unsolved.length);
+  const chosen = unsolved[randomIndex];
+
+  currentTab = "All";
+  setActiveTabButton("All");
+  document.getElementById("search-box").value = "";
+  document.getElementById("filter-topic").value = "All";
+  document.getElementById("filter-difficulty").value = "All";
+
+  highlightedId = chosen.id;
+  showProblems();
+  showToast("Try this sum: " + chosen.title);
+}
+
+function setActiveTabButton(statusName) {
+  const buttons = document.querySelectorAll(".tab-btn");
+  for (let i = 0; i < buttons.length; i++) {
+    if (buttons[i].getAttribute("data-status") === statusName) {
+      buttons[i].classList.add("active-tab");
+    } else {
+      buttons[i].classList.remove("active-tab");
+    }
+  }
+}
+
+const tabButtons = document.querySelectorAll(".tab-btn");
+for (let i = 0; i < tabButtons.length; i++) {
+  tabButtons[i].addEventListener("click", function () {
+    currentTab = this.getAttribute("data-status");
+    highlightedId = null;
+    setActiveTabButton(currentTab);
+    showProblems();
+  });
+}
+
+document.getElementById("random-btn").addEventListener("click", pickRandomProblem);
+
+document.getElementById("reset-btn").addEventListener("click", function () {
+  currentTab = "All";
+  highlightedId = null;
+  setActiveTabButton("All");
+  document.getElementById("search-box").value = "";
+  document.getElementById("filter-topic").value = "All";
+  document.getElementById("filter-difficulty").value = "All";
+  showProblems();
+});
 
 document.getElementById("theme-btn").addEventListener("click", function () {
   const isDark = document.body.classList.toggle("dark-mode");
@@ -295,6 +389,7 @@ document.getElementById("profiles-form").addEventListener("submit", function (e)
   saveProfiles();
   showProfiles();
   document.getElementById("profiles-form").classList.add("hide");
+  showToast("Profile links saved");
 });
 
 document.getElementById("show-add-btn").addEventListener("click", function () {
@@ -319,12 +414,12 @@ document.getElementById("add-form").addEventListener("submit", function (e) {
   showProblems();
   e.target.reset();
   document.getElementById("add-form").classList.add("hide");
+  showToast("New sum added");
 });
 
 document.getElementById("search-box").addEventListener("input", showProblems);
 document.getElementById("filter-topic").addEventListener("change", showProblems);
 document.getElementById("filter-difficulty").addEventListener("change", showProblems);
-document.getElementById("filter-status").addEventListener("change", showProblems);
 
 loadTheme();
 showProfiles();

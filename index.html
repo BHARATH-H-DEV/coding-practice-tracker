@@ -4,22 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Coding Practice Progress Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <div class="top-bar">
-      <div>
-        <h1>Coding Practice Progress Tracker</h1>
-        <p>Your connected coding profiles and 1-click DSA practice sheet.</p>
+    <div class="hero-banner">
+      <div class="hero-text">
+        <h1>Coding Practice Tracker</h1>
+        <p>Your connected coding profiles and 1-click DSA practice dashboard.</p>
       </div>
-      <button id="theme-btn" class="simple-btn" type="button">Dark Mode</button>
+      <div class="hero-actions">
+        <button id="random-btn" class="hero-btn" type="button">Random Unsolved</button>
+        <button id="theme-btn" class="hero-btn" type="button">Dark Mode</button>
+      </div>
     </div>
 
     <div class="box">
       <div class="row-between">
         <h3>My Coding Profiles</h3>
-        <button id="edit-profiles-btn" class="simple-btn" type="button">Edit Profile Links</button>
+        <button id="edit-profiles-btn" class="simple-btn" type="button">Edit Links</button>
       </div>
 
       <div id="profiles-list" class="profiles-list"></div>
@@ -34,7 +40,7 @@
     </div>
 
     <div class="stats-row">
-      <div class="stat-box">
+      <div class="stat-box total-border">
         <span>Total Solved</span>
         <h2 id="total-solved">0</h2>
       </div>
@@ -54,8 +60,8 @@
 
     <div class="box">
       <div class="row-between">
-        <span id="progress-text">Sheet Progress (0 / 15 Solved)</span>
-        <span id="progress-percent">0%</span>
+        <strong id="progress-text">Sheet Progress (0 / 15 Solved)</strong>
+        <strong id="progress-percent">0%</strong>
       </div>
       <div class="bar-bg">
         <div id="progress-fill" class="bar-fill"></div>
@@ -70,7 +76,7 @@
     <div class="box">
       <div class="row-between">
         <h3>DSA Practice Sheet</h3>
-        <button id="show-add-btn" class="blue-btn" type="button">+ Add Custom Problem</button>
+        <button id="show-add-btn" class="blue-btn" type="button">+ Add Custom Sum</button>
       </div>
 
       <form id="add-form" class="form-box hide">
@@ -107,11 +113,18 @@
 
         <input type="url" id="problem-link" placeholder="Problem URL (optional)">
 
-        <button type="submit" class="blue-btn">Save Problem</button>
+        <button type="submit" class="blue-btn">Save Sum</button>
       </form>
 
+      <div class="tabs-row" id="status-tabs">
+        <button class="tab-btn active-tab" data-status="All" type="button">All (<span id="tab-all">0</span>)</button>
+        <button class="tab-btn" data-status="Solved" type="button">Solved (<span id="tab-solved">0</span>)</button>
+        <button class="tab-btn" data-status="To Revise" type="button">To Revise (<span id="tab-revise">0</span>)</button>
+        <button class="tab-btn" data-status="Pending" type="button">Pending (<span id="tab-pending">0</span>)</button>
+      </div>
+
       <div class="filter-row">
-        <input type="text" id="search-box" placeholder="Search problem name...">
+        <input type="text" id="search-box" placeholder="Search sums by name...">
 
         <select id="filter-topic">
           <option value="All">All Topics</option>
@@ -131,12 +144,7 @@
           <option value="Hard">Hard</option>
         </select>
 
-        <select id="filter-status">
-          <option value="All">All Statuses</option>
-          <option value="Pending">Pending</option>
-          <option value="Solved">Solved</option>
-          <option value="To Revise">To Revise</option>
-        </select>
+        <button id="reset-btn" class="simple-btn" type="button">Reset Filters</button>
       </div>
 
       <div class="table-box">
@@ -156,6 +164,8 @@
       </div>
     </div>
   </div>
+
+  <div id="toast" class="toast hide"></div>
 
   <script src="script.js"></script>
 </body>
